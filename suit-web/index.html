@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suit — Rock-Paper-Scissors vs. the House (Gno.land)</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 640px; margin: 0 auto; padding: 32px 20px; background: #0d1117; color: #e6edf3; line-height: 1.6; }
+  h1 { font-size: 1.6em; margin-bottom: 0.2em; }
+  h2 { font-size: 1.2em; margin-top: 1.8em; border-bottom: 1px solid #30363d; padding-bottom: 4px; }
+  a { color: #58a6ff; }
+  code { background: #161b22; border: 1px solid #30363d; border-radius: 4px; padding: 1px 5px; font-size: 0.9em; }
+  pre { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 12px; overflow-x: auto; font-size: 0.85em; }
+  pre code { border: none; padding: 0; }
+  .play { display: flex; gap: 12px; margin: 20px 0; flex-wrap: wrap; }
+  .play a { flex: 1; min-width: 120px; text-align: center; text-decoration: none; background: #238636; color: #fff; font-weight: 600; padding: 14px 10px; border-radius: 8px; }
+  .play a:hover { background: #2ea043; }
+  .note { background: #161b22; border: 1px solid #30363d; border-left: 3px solid #d29922; border-radius: 6px; padding: 10px 14px; font-size: 0.9em; }
+  .muted { color: #8b949e; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>✊✋✌️ Suit — Rock-Paper-Scissors vs. the House</h1>
+<p>A small on-chain game on <strong>Gno.land</strong> (Onyx testnet), built for the
+<a href="https://dorahacks.io/hackathon/gnome-tavern/detail">Gnome Tavern</a> hackathon.
+Every round is recorded on-chain, with a global scoreboard and a per-player score.</p>
+
+<div class="play">
+  <a href="https://gnoweb.onyx.testnets.gno.land/r/g1u538rkh3ly7kly3tdtccez396frqxtxvyd8aq7/suit">▶ Play live on gnoweb</a>
+</div>
+
+<h2>How to play</h2>
+<p>On the live gnoweb page you can see the scoreboard. To play a round, call
+<code>Play</code> from the command line (needs <code>gnokey</code> and testnet GNOT):</p>
+<pre><code>gnokey maketx call \
+  --pkgpath "gno.land/r/g1u538rkh3ly7kly3tdtccez396frqxtxvyd8aq7/suit" \
+  --func "Play" --args "rock" \
+  --gas-fee 1000000ugnot --gas-wanted 5000000 \
+  --remote https://rpc.onyx.testnets.gno.land:443 \
+  --chainid onyx-1 &lt;your-key-name&gt;</code></pre>
+<p><code>Play</code> accepts <code>"rock"</code>, <code>"paper"</code> or
+<code>"scissors"</code> (also <code>"r"</code>, <code>"p"</code>, <code>"s"</code>).
+It answers with the round result, e.g.
+<code>Round 6: you played rock, house played paper — lose!</code></p>
+
+<h2>Read-only calls</h2>
+<ul>
+  <li><code>Stats()</code> — global scoreboard</li>
+  <li><code>ScoreOf(&lt;address&gt;)</code> — one player's score</li>
+  <li><code>LastRound()</code> — summary of the most recent round</li>
+</ul>
+
+<h2>How the house picks</h2>
+<div class="note">The house pick is deterministic: <code>(block height + round number) % 3</code>.
+Anyone can verify it — and it is therefore predictable. This is a fun demo, not a
+betting game. Playing is free apart from gas, and no money is at stake (testnet GNOT only).</div>
+
+<h2>Links</h2>
+<ul>
+  <li><a href="https://gnoweb.onyx.testnets.gno.land/r/g1u538rkh3ly7kly3tdtccez396frqxtxvyd8aq7/suit">Live game (gnoweb)</a></li>
+  <li><a href="https://dorahacks.io/hackathon/gnome-tavern/detail">Gnome Tavern hackathon</a></li>
+  <li><a href="https://faucet.gno.land">Onyx testnet faucet</a> (for testnet GNOT)</li>
+</ul>
+<p class="muted">Realm: <code>gno.land/r/g1u538rkh3ly7kly3tdtccez396frqxtxvyd8aq7/suit</code> ·
+Deploy tx <code>E50F3124…29FC60</code> (height 1,526,386) · Source: <code>suit/</code> in the submission repo.</p>
+</body>
+</html>
